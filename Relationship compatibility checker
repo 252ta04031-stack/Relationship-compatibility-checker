@@ -1,0 +1,54 @@
+def calculate_score(name1, name2):
+    total = sum(ord(c.lower()) for c in (name1 + name2) if c.isalpha())
+    return total % 101
+
+history = []
+
+while True:
+    print("\n==============================")
+    print(" RELATIONSHIP COMPATIBILITY ")
+    print("==============================")
+    print("1. Check Compatibility")
+    print("2. View History")
+    print("3. Exit")
+
+    choice = input("Enter your choice: ")
+
+    if choice == "1":
+        person1 = input("Enter First Name: ")
+        person2 = input("Enter Second Name: ")
+
+        score = calculate_score(person1, person2)
+
+        if score >= 90:
+            result = "Excellent Compatibility ❤️"
+        elif score >= 70:
+            result = "Very Good Compatibility 💖"
+        elif score >= 50:
+            result = "Good Compatibility 😊"
+        elif score >= 30:
+            result = "Average Compatibility 🙂"
+        else:
+            result = "Low Compatibility 💛"
+
+        print("\n===== RESULT =====")
+        print(f"{person1} ❤️ {person2}")
+        print(f"Compatibility Score: {score}%")
+        print(result)
+
+        history.append(f"{person1} & {person2} : {score}% - {result}")
+
+    elif choice == "2":
+        print("\n===== HISTORY =====")
+        if history:
+            for item in history:
+                print(item)
+        else:
+            print("No history available.")
+
+    elif choice == "3":
+        print("Thank you for using the Relationship Compatibility Checker!")
+        break
+
+    else:
+        print("Invalid choice! Please try again.")
